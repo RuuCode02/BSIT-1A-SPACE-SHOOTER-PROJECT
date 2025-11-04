@@ -9,6 +9,7 @@ typedef struct {
     float rotation;
     float radius;
     bool active;
+    int hp;
 } Ship;
 
 typedef struct {
@@ -34,6 +35,7 @@ void DrawShip(Ship ship);
 void InitAsteroids(Asteroid asteroids[], int count);
 void UpdateAsteroids(Asteroid asteroids[], int count);
 void DrawAsteroids(Asteroid asteroids[], int count);
+void DrawHealthbar(Vector2 shipPos,int playerHP);
 
 void InitBullets(Bullet bullets[], int count);
 void UpdateBullets(Bullet bullets[], int count);
@@ -133,12 +135,17 @@ int main(void){
         ClearBackground(BLACK);
 
         DrawText("Space Shooter game Project", 225, 880, 10, RAYWHITE);
-        DrawText("Planned border line", 250, 630, 10, RAYWHITE);        //300, 680, -- : player borderline
-        
+        DrawText("Planned border line", 250, 630, 10, RAYWHITE); //300, 680, -- : player borderline
+
+        DrawText("Score:", 285, 50, 10, WHITE);         //Temporary SCORE placement
+        DrawText(TextFormat("%d", score), 280, 65, 50, WHITE);
+
+        DrawHealthbar(ship.position ,playerHP);
+
         DrawShip(ship);
         DrawBullets(bullets, MAX_BULLETS);
-
         DrawAsteroids(asteroids, MAX_ASTEROIDS);
+
         EndDrawing();
     }
 
@@ -204,6 +211,15 @@ void DrawBullets(Bullet bullets[], int count){
             3, 
             YELLOW);
     }
+}
+
+void DrawHealthbar(Vector2 shipPos,int playerHP){
+    float hpbarW = 50;
+    float hpbarH = 10;     //Health Bar size 
+    float shipPosCon = 30;     //location connects hp bar to ship
+
+    DrawRectangle (shipPos.x - hpbarW/2, shipPos.y + shipPosCon, (playerHP * hpbarW) / 100, hpbarH, RED);
+    DrawRectangleLines(shipPos.x -hpbarW/2,shipPos.y + shipPosCon, hpbarW, hpbarH, WHITE);
 }
 
 Ship InitShip(void){
@@ -381,9 +397,11 @@ void checkAstbullCollision(Bullet bullets[], int maxbullets, Asteroid asteroid[]
 
 
 
-/*void checkShipAstCollision(Ship *ship, Asteroid asteroids[], int maxasteroid, int *playerHP){
-    float distance;
-    distance = sqrt((ship.x - asteroid.x)^2 + (ship.y - asteroid.y)^2);
-}*/
+void checkShipAstCollision(Ship *ship, Asteroid asteroids[], int maxasteroid, int *playerHP){
+
+
+}
+
+    
 
 
